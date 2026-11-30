@@ -2,14 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #3B231E;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
 /* Custom scrollbar for luxury feel */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F5F2; /* ivory */
+  background: #FAF7F2;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #D5C6B3; /* champagne */
+  background-color: #C8A97E;
   border-radius: 4px;
 }

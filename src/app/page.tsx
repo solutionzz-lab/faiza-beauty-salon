@@ -1,4 +1,3 @@
-"use client";
 import HeroSection from "../components/sections/HeroSection";
 import AboutSection from "../components/sections/AboutSection";
 import ServicesGrid from "../components/sections/ServicesGrid";
@@ -10,14 +9,14 @@ import OffersSection from "../components/sections/OffersSection";
 import InstagramFeed from "../components/sections/InstagramFeed";
 import FinalCTA from "../components/sections/FinalCTA";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="space-y-16">
+    <main>
       <HeroSection />
       <AboutSection />
-      <ServicesGrid />
+      <ServicesGrid showAll={false} />
       <BridalSection />
-      <GalleryMasonry />
+      <GalleryMasonry limit={6} />
       <WhyChooseUs />
       <TestimonialsCarousel />
       <OffersSection />

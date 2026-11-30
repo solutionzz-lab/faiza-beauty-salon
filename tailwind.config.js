@@ -3,22 +3,26 @@ module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
     "./src/app/**/*.{js,ts,jsx,tsx}",
-    "./src/components/**/*.{js,ts,jsx,tsx}"
+    "./src/components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        blush: "#F7CAD0",
-        champagne: "#D5C6B3",
-        ivory: "#F8F5F2",
-        chocolate: "#4B2E2A",
-        nude: "#E5D5C5"
+        blush: "#F4DCE0",
+        "blush-deep": "#E3B8C0",
+        champagne: "#C8A97E",
+        "champagne-light": "#E5D5C5",
+        ivory: "#FAF7F2",
+        "ivory-dark": "#F1EBE3",
+        chocolate: "#3B231E",
+        "chocolate-light": "#5C3D36",
+        nude: "#E8D9CE",
       },
       fontFamily: {
-        serif: ["'Playfair Display'", "serif"],
-        sans: ["'Inter'", "sans-serif"]
-      }
-    }
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
