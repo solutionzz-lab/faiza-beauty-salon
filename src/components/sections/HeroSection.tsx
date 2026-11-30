@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import { motion } from "framer-motion"
 import Link from "next/link"
 
 const HeroSection = () => {
@@ -15,39 +14,26 @@ const HeroSection = () => {
         priority
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <motion.h1
-          className="text-4xl md:text-6xl font-serif text-ivory mb-4"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <h1 className="text-4xl md:text-6xl font-serif text-ivory mb-4 animate-fade-in">
           Your Beauty, Our Passion.
-        </motion.h1>
-        <motion.p
-          className="text-lg md:text-xl text-ivory mb-8 max-w-2xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+        </h1>
+        <p className="text-lg md:text-xl text-ivory mb-8 max-w-2xl">
           Experience the art of beauty, elegance and confidence at Faiza Beauty Salon.
-        </motion.p>
-        <motion.div
-          className="flex flex-col md:flex-row gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <Link href="/book" className="inline-block">
-            <button className="px-6 py-3 bg-champagne text-chocolate rounded hover:bg-chocolate hover:text-ivory transition">
-              Book Your Appointment
-            </button>
+        </p>
+        <div className="flex flex-col md:flex-row gap-4">
+          <Link
+            href="/book"
+            className="inline-block px-6 py-3 bg-champagne text-chocolate rounded hover:bg-chocolate hover:text-ivory transition"
+          >
+            Book Your Appointment
           </Link>
-          <Link href="/services" className="inline-block">
-            <button className="px-6 py-3 bg-ivory text-chocolate border border-chocolate rounded hover:bg-chocolate hover:text-ivory transition">
-              Explore Our Services
-            </button>
+          <Link
+            href="/services"
+            className="inline-block px-6 py-3 bg-ivory text-chocolate border border-chocolate rounded hover:bg-chocolate hover:text-ivory transition"
+          >
+            Explore Our Services
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
