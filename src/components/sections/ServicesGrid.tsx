@@ -23,11 +23,12 @@ const categories: ("All" | ServiceCategory)[] = [
 const ServicesGrid = ({ showAll = true }: ServicesGridProps) => {
   const [activeCategory, setActiveCategory] = useState<"All" | ServiceCategory>("All");
 
-  const baseList = showAll ? services : services.slice(0, 6);
-  const filteredServices =
+  // Filter first, then limit, so every category tab has results on the home page
+  const matching =
     activeCategory === "All"
-      ? baseList
-      : baseList.filter((item) => item.category === activeCategory);
+      ? services
+      : services.filter((item) => item.category === activeCategory);
+  const filteredServices = showAll ? matching : matching.slice(0, 6);
 
   return (
     <section className="py-20 md:py-24 bg-ivory-dark/60" id="services">
@@ -117,7 +118,7 @@ const ServicesGrid = ({ showAll = true }: ServicesGridProps) => {
               href="/services"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-chocolate text-ivory text-sm tracking-wide hover:bg-champagne hover:text-chocolate transition-colors"
             >
-              View All 10 Services
+              View All {services.length} Services
               <ArrowRight size={16} />
             </Link>
           </div>

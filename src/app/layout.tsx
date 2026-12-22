@@ -45,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
     >
       <body className="bg-ivory text-chocolate font-sans antialiased flex flex-col min-h-screen">

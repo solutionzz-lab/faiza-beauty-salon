@@ -15,7 +15,7 @@ A premium, responsive beauty salon website demo developed by **100Solutionz** fo
 
 ## Technology Stack
 
-- **Framework:** Next.js 13 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Icons:** Lucide React

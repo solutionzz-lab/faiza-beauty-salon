@@ -11,7 +11,8 @@
   body {
     background-color: #FAF7F2;
     color: #3B231E;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden makes body a scroll container and breaks the sticky header */
+    overflow-x: clip;
   }
 }
 
@@ -28,6 +29,20 @@
 
 .animate-fade-in-up {
   animation: fadeInUp 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }
 
 /* Custom scrollbar for luxury feel */
