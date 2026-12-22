@@ -18,7 +18,9 @@ const navLinks = [
 
 const Navbar = () => {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // Remember which page the menu was opened on, so it closes on navigation
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const mobileOpen = menuOpenOn !== null && menuOpenOn === pathname;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,10 +29,6 @@ const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -89,7 +87,7 @@ const Navbar = () => {
           <button
             type="button"
             className="lg:hidden p-2 text-chocolate hover:text-champagne transition"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => setMenuOpenOn(mobileOpen ? null : pathname)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -100,10 +98,16 @@ const Navbar = () => {
         {/* Mobile Navigation Drawer */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 bg-ivory border-t border-champagne/20 ${
-            mobileOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0 border-t-0"
+            mobileOpen
+              ? "visible max-h-[480px] opacity-100"
+              : "invisible max-h-0 opacity-0 border-t-0"
           }`}
         >
-          <nav aria-label="Mobile Navigation" className="flex flex-col px-6 py-4 space-y-3">
+          <nav
+            aria-label="Mobile Navigation"
+            className="flex flex-col px-6 py-4 space-y-3"
+            onClick={() => setMenuOpenOn(null)}
+          >
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (

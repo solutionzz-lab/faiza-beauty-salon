@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import {
@@ -23,6 +23,8 @@ const GalleryMasonry = ({
   const [selectedCategory, setSelectedCategory] =
     useState<GalleryCategory>(initialCategory);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const lightboxOpen = lightboxIndex !== null;
 
   const filtered =
     selectedCategory === "All"
@@ -55,6 +57,38 @@ const GalleryMasonry = ({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
+
+  // While the lightbox is open: lock page scroll, keep Tab inside it,
+  // and return focus to the clicked photo when it closes.
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    dialogRef.current?.querySelector("button")?.focus();
+
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const buttons = dialogRef.current?.querySelectorAll("button");
+      if (!buttons || buttons.length === 0) return;
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onTab);
+
+    return () => {
+      window.removeEventListener("keydown", onTab);
+      document.documentElement.style.overflow = previousOverflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }, [lightboxOpen]);
 
   const activeItem =
     lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
@@ -140,6 +174,7 @@ const GalleryMasonry = ({
       {/* Accessible Lightbox Modal */}
       {activeItem && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}

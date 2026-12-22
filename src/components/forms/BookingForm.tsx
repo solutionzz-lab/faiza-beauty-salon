@@ -17,6 +17,7 @@ import {
   BookingFormValues,
   bookingSchema,
   demoTimeSlots,
+  localTodayIso,
   StoredBooking,
 } from "../../lib/validators/booking";
 
@@ -24,7 +25,11 @@ const STORAGE_KEY = "faiza_demo_bookings";
 
 const BookingForm = () => {
   const searchParams = useSearchParams();
-  const preselectedService = searchParams.get("service") || "";
+  const requestedService = searchParams.get("service") || "";
+  // Ignore unknown ids in the URL so the form never holds an invalid service
+  const preselectedService = services.some((s) => s.id === requestedService)
+    ? requestedService
+    : "";
 
   const [confirmedBooking, setConfirmedBooking] =
     useState<StoredBooking | null>(null);
@@ -55,10 +60,7 @@ const BookingForm = () => {
 
   useEffect(() => {
     if (preselectedService) {
-      const exists = services.some((s) => s.id === preselectedService);
-      if (exists) {
-        setValue("service", preselectedService);
-      }
+      setValue("service", preselectedService);
     }
   }, [preselectedService, setValue]);
 
@@ -66,14 +68,17 @@ const BookingForm = () => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        setSavedBookings(JSON.parse(raw));
+        const stored: unknown = JSON.parse(raw);
+        if (Array.isArray(stored)) {
+          setSavedBookings(stored.filter((b) => b && typeof b.id === "string"));
+        }
       }
     } catch {
       // Ignore storage read errors in restricted browsers
     }
   }, []);
 
-  const todayIso = new Date().toISOString().split("T")[0];
+  const todayIso = localTodayIso();
 
   const onSubmit = (data: BookingFormValues) => {
     const parsed = bookingSchema.safeParse(data);
@@ -338,6 +343,7 @@ const BookingForm = () => {
                 <button
                   key={slot}
                   type="button"
+                  aria-pressed={active}
                   onClick={() =>
                     setValue("time", slot, { shouldValidate: true })
                   }
